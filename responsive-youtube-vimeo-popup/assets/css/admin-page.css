@@ -36,7 +36,54 @@
 }
 
 .wpvp-studio-header {
+	position: relative;
 	padding: var(--heatbox-box-padding) var(--heatbox-box-padding) 0;
+}
+
+/* Reset the builder (shown once something was entered) */
+.heatbox .wpvp-studio-reset {
+	position: absolute;
+	top: var(--heatbox-box-padding);
+	right: var(--heatbox-box-padding);
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 5px 12px 5px 9px;
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.5;
+	color: var(--heatbox-text-muted);
+	background: var(--heatbox-surface);
+	border: 1px solid var(--heatbox-border);
+	border-radius: 999px;
+	cursor: pointer;
+	transition: color var(--heatbox-transition), border-color var(--heatbox-transition);
+}
+
+.heatbox .wpvp-studio-reset[hidden] {
+	display: none;
+}
+
+.heatbox .wpvp-studio-reset:hover {
+	color: var(--heatbox-text);
+	border-color: var(--heatbox-control-border);
+}
+
+.heatbox .wpvp-studio-reset:focus-visible {
+	outline: 2px solid var(--heatbox-accent);
+	outline-offset: 2px;
+}
+
+.wpvp-studio-reset .dashicons {
+	width: 14px;
+	height: 14px;
+	font-size: 14px;
+}
+
+/* Keep the title clear of the reset button */
+.wpvp-studio-header:has(.wpvp-studio-reset:not([hidden])) h2 {
+	padding-inline-end: 90px;
 }
 
 .heatbox .wpvp-studio-header h2 {
@@ -66,6 +113,24 @@
 	font-size: 13px;
 	font-weight: 500;
 	color: var(--heatbox-text);
+}
+
+/* Label with a hint on the right (e.g. a missing link) */
+.wpvp-studio-label {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.wpvp-studio-field .wpvp-studio-label label {
+	margin-bottom: 0;
+}
+
+.heatbox .wpvp-studio-label .wpvp-studio-hint {
+	margin: 0;
+	white-space: nowrap;
 }
 
 .wpvp-studio-optional {
@@ -286,6 +351,23 @@
 	margin-top: 18px;
 }
 
+/* End screen (PRO): two columns, headline, text & options across */
+.wpvp-studio-grid.is-endscreen {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.wpvp-studio-grid .is-wide {
+	grid-column: 1 / -1;
+}
+
+.wpvp-studio-advanced > .wpvp-studio-hint {
+	margin-top: 14px;
+}
+
+.heatbox .wpvp-studio-hint[hidden] {
+	display: none;
+}
+
 .wpvp-studio-unit {
 	position: relative;
 }
@@ -469,6 +551,11 @@
 		padding: 22px 20px 0;
 	}
 
+	.heatbox .wpvp-studio-reset {
+		top: 20px;
+		right: 20px;
+	}
+
 	.wpvp-studio-body {
 		padding: 20px 20px 24px;
 	}
@@ -477,7 +564,8 @@
 		padding: 18px 20px 20px;
 	}
 
-	.wpvp-studio-grid {
+	.wpvp-studio-grid,
+	.wpvp-studio-grid.is-endscreen {
 		grid-template-columns: 1fr;
 	}
 }
